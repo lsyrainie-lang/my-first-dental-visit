@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First Dental Visit</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+  <h1>My First Dental Visit</h1>
+  <p>Choose what matters to you before calling a dental office.</p>
+<fieldset>
+    <legend>What would you like to ask offices about?</legend>
+
+    <p>
+      <label>
+        <input type="checkbox" id="cost">
+        How much will my first visit cost?
+      </label>
+    </p>
+
+    <p>
+      <label>
+        <input type="checkbox" id="language">
+        Can I get an interpreter for my visit?
+      </label>
+    </p>
+  </fieldset>
+  <p><button type="button" id="create">Create my call worksheet</button></p>
+
+<p id="message" role="status"></p>
+
+<section id="worksheet" hidden>
+  <h2>My call worksheet</h2>
+
+  <p>
+    <label for="office-name">Which dental office are you calling?</label><br>
+    <input id="office-name" type="text" placeholder="Enter office name">
+  </p>
+
+  <fieldset id="cost-question" hidden>
+    <legend>Visit cost</legend>
+
+    <p>
+      <label for="exam-fee">What is the quoted first-visit price ($)?</label><br>
+      <input id="exam-fee" type="number" min="0" step="0.01" placeholder="e.g., 75">
+    </p>
+
+    <p>
+      <label for="xray-status">Does that price include X-rays?</label><br>
+      <select id="xray-status">
+        <option value="unknown">Still need to ask</option>
+        <option value="included">Yes, included</option>
+        <option value="extra">No, there is an extra fee</option>
+      </select>
+    </p>
+    <p id="xray-fee-row" hidden>
+  <label for="xray-fee">How much extra are the X-rays ($)?</label><br>
+  <input id="xray-fee" type="number" min="0" step="0.01" placeholder="e.g., 60">
+</p>
+
+<p>
+  <strong>Estimated cost for exam + X-rays:</strong>
+  <output id="visit-total" aria-live="polite">Enter the first-visit price.</output>
+</p>
+  </fieldset>
+
+  <fieldset id="language-question" hidden>
+    <legend>Interpreter support</legend>
+
+    <p>
+      <label for="interpreter-answer">
+        Can the office arrange an interpreter? How far ahead should you ask?
+      </label><br>
+      <textarea id="interpreter-answer" rows="3"
+        placeholder="Write the office’s answer here"></textarea>
+    </p>
+  </fieldset>
+<p><button type="button" id="add-office">Add office to comparison</button></p>
+<p id="office-message" role="status"></p>
+</section>
+<section id="comparison" hidden>
+  <h2>Compare dental offices</h2>
+  <table>
+    <thead id="comparison-head"></thead>
+    <tbody id="comparison-body"></tbody>
+  </table>
+  <details>
+  <summary>View the latest office’s FHIR record</summary>
+  <pre id="fhir-preview"></pre>
+</details>
+</section>
+</main>
+</body>
+</html>
